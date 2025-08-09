@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Blog{% endblock title %}
+{% block content %}
+<section class="page-header">
+    <div class="page-header-shape">
+        <div class="shape"></div>
+        <div class="shape center"></div>
+        <div class="shape center back"></div>
+        <div class="shape right"></div>
+    </div>
+    <div class="container">
+        <div class="page-header-info">
+            <h4>Blog Grid</h4>
+            <h2>Gaming News &amp; Insights</h2>
+            <p>Our success in creating business solutions is due in large part <br>to our talented and highly
+                committed team.</p>
+        </div>
+    </div>
+</section><!-- /.page-header -->
+
+<!-- Blog List -->
+<div class="container mt-5 mb-5">
+    <div class="row">
+        {% for blog in blogs %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100 border-0 shadow"
+                     style="background-color: #152a46; border-radius: 16px; overflow: hidden; color: #f1f1f1;">
+                     
+                    {% if blog.image %}
+                        <img src="{{ blog.image.url }}"
+                             class="card-img-top"
+                             style="height: 220px; object-fit: cover;"
+                             alt="{{ blog.title }}">
+                    {% endif %}
+                    
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title" style="color: #ffffff;">{{ blog.title }}</h5>
+                        <p class="card-text" style="color: #d3d3d3;">{{ blog.content|striptags|truncatewords:25 }}</p>
+                        <div class="mt-auto">
+                            <a href="{% url 'blog_detail' slug=blog.slug %}" class="btn btn-outline-light btn-sm"
+                            style="border-radius: 30px; transition: all 0.3s;">
+                            Batafsil o‘qish
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12 text-center text-light">
+                <p>Hozircha hech qanday blog mavjud emas.</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock content %}

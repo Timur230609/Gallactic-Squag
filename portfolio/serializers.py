@@ -1,7 +1,7 @@
 from rest_framework import serializers
-from .models import Article
+from .models import Post
 
-class ArticleSerializer(serializers.ModelSerializer):
+class PostSerializer(serializers.ModelSerializer):
     class Meta:
-        model = Article
-        fields = '__all__'
+        model = Post
+        fields = ['id', 'title', 'content']
